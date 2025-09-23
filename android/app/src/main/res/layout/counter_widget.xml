@@ -1,0 +1,35 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Android.AppWidget.Container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:clickable="false"
+    android:focusable="false"
+    android:theme="@style/Theme.Android.AppWidgetContainer">
+<Button
+    android:id="@+id/btnRest"
+    android:text="@string/appwidget_rest"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:backgroundTint="@android:color/holo_red_light"
+    android:textColor="@android:color/white"/>
+
+    <TextView
+        android:id="@+id/appwidget_text"
+        style="@android:style/Widget.Material.TextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:contentDescription="@string/appwidget_text"
+        android:text="@string/appwidget_text"
+        android:textSize="24sp"
+        android:textStyle="bold|italic" />
+    <Button
+        android:id="@+id/btnAdd"
+        android:text="@string/appwidget_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@android:color/holo_green_light"
+        android:textColor="@android:color/white"/>
+</LinearLayout>
