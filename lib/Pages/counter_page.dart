@@ -10,6 +10,7 @@ class CounterPage extends StatefulWidget {
 }
 
 class _CounterPageState extends State<CounterPage> with WidgetsBindingObserver {
+  final durationNotifier = ValueNotifier<Duration>(Duration.zero);
   @override
   void initState() {
     super.initState();
@@ -19,6 +20,7 @@ class _CounterPageState extends State<CounterPage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    durationNotifier.dispose();
     super.dispose();
   }
 
@@ -26,9 +28,11 @@ class _CounterPageState extends State<CounterPage> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
+    debugPrint('AppLifecycleState: $state');
     if (state == AppLifecycleState.resumed) {
       // Recargar el valor guardado cuando la app vuelve a primer plano
       context.read<CounterCubit>().loadCounter();
+      durationNotifier.value = const Duration(seconds: 1);
     }
   }
 
@@ -37,10 +41,20 @@ class _CounterPageState extends State<CounterPage> with WidgetsBindingObserver {
     return Scaffold(
       appBar: AppBar(title: const Text('Counter')),
       body: BlocBuilder<CounterCubit, int>(
-        builder:
-            (context, count) => Center(
-              child: Text('$count', style: const TextStyle(fontSize: 52)),
+        builder: (context, count) {
+          return Center(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0, end: count.toDouble()),
+              duration: durationNotifier.value,
+              onEnd: () => durationNotifier.value = Duration.zero,
+              builder:
+                  (context, value, child) => Text(
+                    value.truncate().toString(),
+                    style: const TextStyle(fontSize: 52),
+                  ),
             ),
+          );
+        },
       ),
       floatingActionButton: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
